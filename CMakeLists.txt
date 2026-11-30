@@ -3,4 +3,14 @@ project(RPG)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(RPG main.cpp)
+add_executable(RPG main.cpp
+        include/Utils.h
+        include/Item.h
+        include/Character.h
+        include/Player.h
+        include/Enemy.h
+        src/Item.cpp
+        src/Character.cpp
+        src/Utils.cpp
+        src/Player.cpp
+        src/Enemy.cpp)

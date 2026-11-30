@@ -11,10 +11,15 @@
 6. sa adaug logica de crit, care sa se foloseasca de randNumber ca la fleeChance si caracterele sa aiba un critChance
 care sa creasca la lvl up(la player), iar la mobi sa fie static. aceasta logica inlocuieste damage-ul random de acum
 
-Pune în Enemy mai multe tipuri (Goblin 25 XP, Wolf 15 XP, Skeleton 40 XP) și alege unul aleatoriu în update cu randNumber.
-Te va forța să te gândești cum alegi un inamic din mai multe.
+7. sa trec la functiile virtual
+
+8. de adaugat logica pentru cand player-ul moare (new game, restart? etc.)
+
+9. de mutat functiile din main intr-un game.h/game.cpp
+
+10. save-uri intr-un fisier etc.
 
 Gândește-te: dacă XP-ul pentru fiecare nivel crește liniar (level * 50), cât de repede ajunge eroul la nivelul 10?
 Dar dacă folosești level * level * 25? Fă tabelul pe hârtie, ca la armură.
 
-commit msg: added enemy randomiser, and rest option in the main menu
+commit msg: added separated header files in /include and methods are declared in /src/*.cpp files

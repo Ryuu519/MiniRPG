@@ -1,0 +1,34 @@
+#pragma once
+#include <vector>
+#include "Character.h"
+#include "Item.h"
+
+class Player : public Character {
+private:
+    std::vector<Item> inventory;
+
+    int xp;
+    int level;
+
+    int xpForLevelUp() const;
+
+public:
+    Player(std::string name_, int hp_, int attackDamage_, int defense_, int fleeChance_);
+
+    // todo show-status for player
+
+    void showInventory() const;
+
+    void addItem(const Item& item);
+
+    bool hasItems() const;
+
+    bool useItem(int index);
+
+    int gainXP(int amount);
+
+    int getItemCount() const { return static_cast<int>(inventory.size()); }
+    int getLevel() const { return level; }
+    int getXP() const { return xp; }
+    int getXPForLevelUp() const { return xpForLevelUp(); }
+};
