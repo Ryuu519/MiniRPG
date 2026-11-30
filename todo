@@ -1,0 +1,20 @@
+1. mai multe optiuni pentru enemy (fleeChance si heal)
+
+2. de schimbat numele la enemies cu demoni si chestii
+
+3. de adaugat dropuri cu randNumber la Enemy (ca sa cresc numarul de potiuni)
+
+4. show-stats pentru Player
+
+5. increaseStats sa dea increase si la fleeChance
+
+6. sa adaug logica de crit, care sa se foloseasca de randNumber ca la fleeChance si caracterele sa aiba un critChance
+care sa creasca la lvl up(la player), iar la mobi sa fie static. aceasta logica inlocuieste damage-ul random de acum
+
+Pune în Enemy mai multe tipuri (Goblin 25 XP, Wolf 15 XP, Skeleton 40 XP) și alege unul aleatoriu în update cu randNumber.
+Te va forța să te gândești cum alegi un inamic din mai multe.
+
+Gândește-te: dacă XP-ul pentru fiecare nivel crește liniar (level * 50), cât de repede ajunge eroul la nivelul 10?
+Dar dacă folosești level * level * 25? Fă tabelul pe hârtie, ca la armură.
+
+commit msg: added enemy randomiser, and rest option in the main menu

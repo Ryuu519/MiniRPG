@@ -94,6 +94,7 @@ public:
     int getAttackDamage() const { return attackDamage; }
     int getDefense() const { return defense; }
     int getFleeChance() const { return fleeChance; }
+    int getHPMax() const { return hpMax; }
 };
 
 class Player : public Character {
@@ -172,6 +173,7 @@ void showMenu() {
     std::cout << "2. Quit game\n";
     std::cout << "3. Hero status\n";
     std::cout << "4. Inventory\n";
+    std::cout << "5. Rest\n";
 }
 
 char inputOption() {
@@ -261,6 +263,19 @@ void battle(Player& hero, Enemy& enemy) {
     }
 }
 
+Enemy createRandomEnemy() {
+    int enemyChoice = randNumber(1, 3);
+
+    switch (enemyChoice) {
+        case 1:
+            return Enemy("Hell Pride", 30, 8, 5, 5, 25);
+        case 2:
+            return Enemy("Hell Envy", 40, 12, 8, 5, 50);
+        default:
+            return Enemy("Hell Wrath", 55, 20, 10, 5, 70);
+    }
+}
+
 void update(char option, bool& isRunning, Player& hero) {
     switch(option) {
         case '1': {
@@ -271,11 +286,11 @@ void update(char option, bool& isRunning, Player& hero) {
 
             std::cout << "New adventure starting!\n";
 
-            Enemy goblin("Goblin", 40, 8, 10, 20, 25);
-            battle(hero, goblin);
+            Enemy enemy = createRandomEnemy();
+            battle(hero, enemy);
 
-            if (!goblin.isAlive()) {
-                int xpGained = goblin.getXpReward();
+            if (!enemy.isAlive()) {
+                int xpGained = enemy.getXpReward();
                 int levelsGained = hero.gainXP(xpGained);
                 std::cout << hero.getName() << " gains " << xpGained << " XP.\n";
                 if (levelsGained > 0) {
@@ -297,6 +312,20 @@ void update(char option, bool& isRunning, Player& hero) {
             } else {
                 hero.showInventory();
             }
+            break;
+        case '5':
+            if (!hero.isAlive()) {
+                std::cout << hero.getName() << " is dead and can't rest.\n";
+                break;
+            }
+
+            if (hero.isFullHP()) {
+                std::cout << hero.getName() <<" is already full HP.\n";
+                break;
+            }
+
+            hero.healHP(hero.getHPMax());
+            std::cout << hero.getName() << " rested, HP restored completely.\n";
             break;
         default:
             std::cout << "Invalid input. Try again!\n";
