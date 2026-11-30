@@ -40,7 +40,12 @@ private:
     int defense;
     int fleeChance;
 
-    std::vector<Item> inventory;
+protected:
+    void increaseStats(int hpBonus, int attackBonus) {
+        hpMax += hpBonus;
+        hp += hpBonus;
+        attackDamage += attackBonus;
+    }
 
 public:
     Character(std::string name_, int hp_, int attackDamage_, int defense_, int fleeChance_)
@@ -49,13 +54,7 @@ public:
     // methods
     void showStatus() const{
         std::cout << name << " | HP: " << hp << " | Attack Damage: " << attackDamage << " | Defense: " << defense <<
-        " | Flee Chance: " << fleeChance << "%" << " | Potions: " << inventory.size() <<"\n";
-    }
-
-    void showInventory() const {
-        for (int i = 0; i < static_cast<int>(inventory.size()); i++) {
-            std::cout << i+1 << ". " << inventory[i].getName() << " (" << inventory[i].getHealAmount() << " HP)" << "\n";
-        }
+        " | Flee Chance: " << fleeChance << "%" << "\n";
     }
 
     bool isAlive() const {
@@ -78,25 +77,6 @@ public:
         limitHP();
     }
 
-    void addItem(const Item& item) {
-        inventory.push_back(item);
-    }
-
-    bool hasItems() const {
-        return !inventory.empty();
-    }
-
-    bool useItem(int index) {
-        if (index < 0 || index >= static_cast<int>(inventory.size())) {
-            return false;
-        }
-
-        int amount = inventory[index].getHealAmount();
-        inventory.erase(inventory.begin() + index);
-        healHP(amount);
-        return true;
-    }
-
     int attack(Character& target) const {
         int rawDamage = randNumber(attackDamage - 3, attackDamage + 3);
         return target.takesDamage(rawDamage);
@@ -116,10 +96,82 @@ public:
     int getFleeChance() const { return fleeChance; }
 };
 
+class Player : public Character {
+private:
+    std::vector<Item> inventory;
+
+    int xp;
+    int level;
+
+    int xpForLevelUp() const { return level * 50; }
+
+public:
+    Player(std::string name_, int hp_, int attackDamage_, int defense_, int fleeChance_)
+        : Character(name_, hp_, attackDamage_, defense_, fleeChance_), xp(0), level(1) {}
+
+    // todo show-status for player
+
+    void showInventory() const {
+        for (int i = 0; i < static_cast<int>(inventory.size()); i++) {
+            std::cout << i+1 << ". " << inventory[i].getName() << " (" << inventory[i].getHealAmount() << " HP)" << "\n";
+        }
+    }
+
+    void addItem(const Item& item) {
+        inventory.push_back(item);
+    }
+
+    bool hasItems() const {
+        return !inventory.empty();
+    }
+
+    bool useItem(int index) {
+        if (index < 0 || index >= static_cast<int>(inventory.size())) {
+            return false;
+        }
+
+        int amount = inventory[index].getHealAmount();
+        inventory.erase(inventory.begin() + index);
+        healHP(amount);
+        return true;
+    }
+
+    int gainXP(int amount) {
+        xp += amount;
+        int levelsGained = 0;
+
+        while (xp >= xpForLevelUp()) {
+            xp -= xpForLevelUp();
+            level++;
+            levelsGained++;
+            increaseStats(10, 3);
+        }
+
+        return levelsGained;
+    }
+
+    int getItemCount() const { return static_cast<int>(inventory.size()); }
+    int getLevel() const { return level; }
+    int getXP() const { return xp; }
+    int getXPForLevelUp() const { return xpForLevelUp(); }
+};
+
+class Enemy : public Character {
+private:
+    int xpReward;
+
+public:
+    Enemy(std::string name_, int hp_, int attackDamage_, int defense_, int fleeChance_, int xpReward_)
+        : Character(name_, hp_, attackDamage_, defense_, fleeChance_), xpReward(xpReward_) {}
+
+    int getXpReward() const { return xpReward; }
+};
+
 void showMenu() {
     std::cout << "1. New game\n";
     std::cout << "2. Quit game\n";
     std::cout << "3. Hero status\n";
+    std::cout << "4. Inventory\n";
 }
 
 char inputOption() {
@@ -134,11 +186,17 @@ char inputOption() {
     return command[0];
 }
 
-void battle(Character& hero, Character& enemy) {
+void showHeroStatus(const Player& hero) {
+    hero.showStatus();
+    std::cout << "Level: " << hero.getLevel() << " | XP: " << hero.getXP() <<"/"<< hero.getXPForLevelUp() << "\n";
+    std::cout << "Potions: " << hero.getItemCount() << "\n";
+}
+
+void battle(Player& hero, Enemy& enemy) {
     std::cout << "\nA " << enemy.getName() << " has appeared!\n";
 
     while (hero.isAlive() && enemy.isAlive()) {
-        hero.showStatus();
+        showHeroStatus(hero);
         enemy.showStatus();
         std::cout << "1. Attack\n";
         std::cout << "2. Heal\n";
@@ -203,7 +261,7 @@ void battle(Character& hero, Character& enemy) {
     }
 }
 
-void update(char option, bool& isRunning, Character& hero) {
+void update(char option, bool& isRunning, Player& hero) {
     switch(option) {
         case '1': {
             if (!hero.isAlive()) {
@@ -213,15 +271,32 @@ void update(char option, bool& isRunning, Character& hero) {
 
             std::cout << "New adventure starting!\n";
 
-            Character goblin("Goblin", 40, 8, 10, 20);
+            Enemy goblin("Goblin", 40, 8, 10, 20, 25);
             battle(hero, goblin);
+
+            if (!goblin.isAlive()) {
+                int xpGained = goblin.getXpReward();
+                int levelsGained = hero.gainXP(xpGained);
+                std::cout << hero.getName() << " gains " << xpGained << " XP.\n";
+                if (levelsGained > 0) {
+                    std::cout << "Level up! " << hero.getName() << " is at level " << hero.getLevel() << "!\n";
+                }
+            }
+
             break;
         }
         case '2':
             isRunning = false;
             break;
         case '3':
-            hero.showStatus();
+            showHeroStatus(hero);
+            break;
+        case '4':
+            if (!hero.hasItems()) {
+                std::cout << "Inventory is empty.\n";
+            } else {
+                hero.showInventory();
+            }
             break;
         default:
             std::cout << "Invalid input. Try again!\n";
@@ -232,7 +307,7 @@ void update(char option, bool& isRunning, Character& hero) {
 int main () {
     bool isRunning = true;
 
-    Character hero("Ryuu", 100, 15, 5, 10);
+    Player hero("Ryuu", 100, 15, 5, 10);
 
     hero.addItem(Item("Small Potion", 30));
     hero.addItem(Item("Small Potion", 30));
