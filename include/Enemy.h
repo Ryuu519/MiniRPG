@@ -10,5 +10,7 @@ public:
 
     void showStatus() const override;
 
+    virtual int takeTurn(Character& target);
+
     int getXpReward() const { return xpReward; }
 };

@@ -9,3 +9,7 @@ void Enemy::showStatus() const {
         Character::showStatus();
         std::cout << "Reward: " << xpReward << " XP\n";
 }
+
+int Enemy::takeTurn(Character& target) {
+        return attack(target);
+}

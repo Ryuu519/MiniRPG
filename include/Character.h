@@ -37,4 +37,5 @@ public:
     int getDefense() const { return defense; }
     int getFleeChance() const { return fleeChance; }
     int getHPMax() const { return hpMax; }
+    int getHP() const { return hp; }
 };

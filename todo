@@ -1,15 +1,13 @@
-1. mai multe optiuni pentru enemy (fleeChance si heal)
+1. de adaugat dropuri cu randNumber la Enemy (ca sa cresc numarul de potiuni)
 
-2. de adaugat dropuri cu randNumber la Enemy (ca sa cresc numarul de potiuni)
-
-3. sa adaug logica de crit, care sa se foloseasca de randNumber ca la fleeChance si caracterele sa aiba un critChance
+2. sa adaug logica de crit, care sa se foloseasca de randNumber ca la fleeChance si caracterele sa aiba un critChance
 care sa creasca la lvl up(la player), iar la mobi sa fie static. aceasta logica inlocuieste damage-ul random de acum
 
-4. sa trec la functiile virtual
+3. de adaugat logica pentru cand player-ul moare (new game, restart? etc.)
 
-5. de adaugat logica pentru cand player-ul moare (new game, restart? etc.)
+4. save-uri intr-un fisier etc.
 
-6. save-uri intr-un fisier etc.
+5. refactorizare din enemy(.h/.cpp) in hell(pentru 7 hells)
 
 Gândește-te: dacă XP-ul pentru fiecare nivel crește liniar (level * 50), cât de repede ajunge eroul la nivelul 10?
 Dar dacă folosești level * level * 25? Fă tabelul pe hârtie, ca la armură.

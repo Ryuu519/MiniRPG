@@ -1,8 +1,10 @@
 #include "../include/Game.h"
 #include "../include/Enemy.h"
+#include "../include/Demon.h"
 #include "../include/Utils.h"
 #include <iostream>
 #include <string>
+#include <memory>
 
 static void battle(Player& hero, Enemy& enemy) {
     std::cout << "A " << enemy.getName() << " has appeared!\n";
@@ -61,7 +63,7 @@ static void battle(Player& hero, Enemy& enemy) {
         }
 
         if (enemy.isAlive()) {
-            int dmg = enemy.attack(hero);
+            int dmg = enemy.takeTurn(hero);
             std::cout << enemy.getName() <<" attacks with " << dmg << " damage.\n";
         }
     }
@@ -73,16 +75,18 @@ static void battle(Player& hero, Enemy& enemy) {
     }
 }
 
-static Enemy createRandomEnemy() {
-    int enemyChoice = randNumber(1, 3);
+static std::unique_ptr<Enemy> createRandomEnemy() {
+    int enemyChoice = randNumber(1, 4);
 
     switch (enemyChoice) {
         case 1:
-            return Enemy("Hell Pride", 30, 8, 5, 5, 25);
+            return std::make_unique<Enemy>("Hell Pride", 30, 8, 5, 5, 25);
         case 2:
-            return Enemy("Hell Envy", 40, 12, 8, 5, 50);
+            return std::make_unique<Enemy>("Hell Envy", 40, 12, 8, 5, 50);
+        case 3:
+            return std::make_unique<Enemy>("Hell Wrath", 55, 20, 10, 5, 70);
         default:
-            return Enemy("Hell Wrath", 55, 20, 10, 5, 70);
+            return std::make_unique<Demon>("Enigma", 20, 15, 5, 10, 30);
     }
 }
 
@@ -118,11 +122,11 @@ void update(char option, bool& isRunning, Player& hero) {
 
             std::cout << "New adventure starting!\n";
 
-            Enemy enemy = createRandomEnemy();
-            battle(hero, enemy);
+            auto enemy = createRandomEnemy();
+            battle(hero, *enemy);
 
-            if (!enemy.isAlive()) {
-                int xpGained = enemy.getXpReward();
+            if (!enemy->isAlive()) {
+                int xpGained = enemy->getXpReward();
                 int levelsGained = hero.gainXP(xpGained);
                 std::cout << hero.getName() << " gains " << xpGained << " XP.\n";
                 if (levelsGained > 0) {
