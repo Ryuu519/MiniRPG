@@ -11,6 +11,8 @@ care sa creasca la lvl up(la player), iar la mobi sa fie static. aceasta logica 
 
 6. plafon pentru fleeChance
 
+7. sansa diferita la mobi
+
 Gândește-te: dacă XP-ul pentru fiecare nivel crește liniar (level * 50), cât de repede ajunge eroul la nivelul 10?
 Dar dacă folosești level * level * 25? Fă tabelul pe hârtie, ca la armură.
 

@@ -5,9 +5,23 @@
 #include <iostream>
 #include <string>
 #include <memory>
+#include <cctype>
+
+static std::string withArticle(const std::string& name) {
+    if (name.empty()) return "A";
+
+    char firstLetter = static_cast<char>(std::tolower(static_cast<unsigned char>(name[0])));
+
+    switch (firstLetter) {
+        case 'a': case 'e': case 'i': case 'o': case 'u':
+            return "An " + name;
+        default:
+            return "A " + name;
+    }
+}
 
 static void battle(Player& hero, Enemy& enemy) {
-    std::cout << "A " << enemy.getName() << " has appeared!\n";
+    std::cout << withArticle(enemy.getName()) << " has appeared!\n";
 
     while (hero.isAlive() && enemy.isAlive()) {
         hero.showStatus();
