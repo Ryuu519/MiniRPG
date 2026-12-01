@@ -7,13 +7,17 @@ int Player::xpForLevelUp() const { return level * 50; }
 Player::Player(std::string name_, int hp_, int attackDamage_, int defense_, int fleeChance_)
         : Character(std::move(name_), hp_, attackDamage_, defense_, fleeChance_), xp(0), level(1) {}
 
+void Player::showStatus() const {
+    Character::showStatus();
+    std::cout << "Level: " << level << " | XP: " << xp <<"/"<< getXPForLevelUp() << "\n";
+    std::cout << "Potions: " << getItemCount() << "\n";
+}
+
 void Player::showInventory() const {
     for (int i = 0; i < static_cast<int>(inventory.size()); i++) {
         std::cout << i+1 << ". " << inventory[i].getName() << " (" << inventory[i].getHealAmount() << " HP)" << "\n";
     }
 }
-
-// todo show-status for player
 
 void Player::addItem(const Item& item) {
     inventory.push_back(item);

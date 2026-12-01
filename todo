@@ -1,25 +1,17 @@
 1. mai multe optiuni pentru enemy (fleeChance si heal)
 
-2. de schimbat numele la enemies cu demoni si chestii
+2. de adaugat dropuri cu randNumber la Enemy (ca sa cresc numarul de potiuni)
 
-3. de adaugat dropuri cu randNumber la Enemy (ca sa cresc numarul de potiuni)
-
-4. show-stats pentru Player
-
-5. increaseStats sa dea increase si la fleeChance
-
-6. sa adaug logica de crit, care sa se foloseasca de randNumber ca la fleeChance si caracterele sa aiba un critChance
+3. sa adaug logica de crit, care sa se foloseasca de randNumber ca la fleeChance si caracterele sa aiba un critChance
 care sa creasca la lvl up(la player), iar la mobi sa fie static. aceasta logica inlocuieste damage-ul random de acum
 
-7. sa trec la functiile virtual
+4. sa trec la functiile virtual
 
-8. de adaugat logica pentru cand player-ul moare (new game, restart? etc.)
+5. de adaugat logica pentru cand player-ul moare (new game, restart? etc.)
 
-9. de mutat functiile din main intr-un game.h/game.cpp
-
-10. save-uri intr-un fisier etc.
+6. save-uri intr-un fisier etc.
 
 Gândește-te: dacă XP-ul pentru fiecare nivel crește liniar (level * 50), cât de repede ajunge eroul la nivelul 10?
 Dar dacă folosești level * level * 25? Fă tabelul pe hârtie, ca la armură.
 
-commit msg: fleeChance increases from player's level up
+commit msg: added virtual functions and character destructor to override da showStatus function for player and enemy classes

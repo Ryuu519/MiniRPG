@@ -15,7 +15,7 @@ private:
 public:
     Player(std::string name_, int hp_, int attackDamage_, int defense_, int fleeChance_);
 
-    // todo show-status for player
+    void showStatus() const override;
 
     void showInventory() const;
     void addItem(const Item& item);

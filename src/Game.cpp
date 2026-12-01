@@ -4,17 +4,11 @@
 #include <iostream>
 #include <string>
 
-static void showHeroStatus(const Player& hero) {
-    hero.showStatus();
-    std::cout << "Level: " << hero.getLevel() << " | XP: " << hero.getXP() <<"/"<< hero.getXPForLevelUp() << "\n";
-    std::cout << "Potions: " << hero.getItemCount() << "\n";
-}
-
 static void battle(Player& hero, Enemy& enemy) {
     std::cout << "A " << enemy.getName() << " has appeared!\n";
 
     while (hero.isAlive() && enemy.isAlive()) {
-        showHeroStatus(hero);
+        hero.showStatus();
         enemy.showStatus();
         std::cout << "1. Attack\n";
         std::cout << "2. Heal\n";
@@ -142,7 +136,7 @@ void update(char option, bool& isRunning, Player& hero) {
             isRunning = false;
             break;
         case '3':
-            showHeroStatus(hero);
+            hero.showStatus();
             break;
         case '4':
             if (!hero.hasItems()) {

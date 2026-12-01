@@ -19,8 +19,9 @@ protected:
 
 public:
     Character(std::string name_, int hp_, int attackDamage_, int defense_, int fleeChance_);
+    virtual ~Character() = default;
 
-    void showStatus() const;
+    virtual void showStatus() const;
 
     bool isAlive() const;
     bool isFullHP() const;
