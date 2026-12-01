@@ -13,4 +13,6 @@ add_executable(RPG main.cpp
         src/Character.cpp
         src/Utils.cpp
         src/Player.cpp
-        src/Enemy.cpp)
+        src/Enemy.cpp
+        include/Game.h
+        src/Game.cpp)

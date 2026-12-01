@@ -23,13 +23,10 @@ public:
     void showStatus() const;
 
     bool isAlive() const;
-
     bool isFullHP() const;
-
     void healHP(int amount);
 
     int takesDamage(int rawDamage);
-
     int attack(Character& target) const;
 
     bool flee() const;

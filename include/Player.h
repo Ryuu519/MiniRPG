@@ -18,11 +18,8 @@ public:
     // todo show-status for player
 
     void showInventory() const;
-
     void addItem(const Item& item);
-
     bool hasItems() const;
-
     bool useItem(int index);
 
     int gainXP(int amount);
