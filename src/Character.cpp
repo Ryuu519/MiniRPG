@@ -52,8 +52,8 @@ int Character::takesDamage(int rawDamage) {
     return finalDamage;
 }
 
-int Character::attack(Character& target) const {
-    int rawDamage = randNumber(attackDamage - 3, attackDamage + 3);
+int Character::attack(Character& target, double multiplier) const {
+    int rawDamage = static_cast<int>(attackDamage * multiplier);
     return target.takesDamage(rawDamage);
 }
 

@@ -28,7 +28,7 @@ public:
     void healHP(int amount);
 
     int takesDamage(int rawDamage);
-    int attack(Character& target) const;
+    int attack(Character& target, double multiplier = 1.0) const;
 
     bool flee() const;
 
