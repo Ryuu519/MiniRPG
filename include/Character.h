@@ -15,7 +15,7 @@ private:
     int fleeChance;
 
 protected:
-    void increaseStats(int hpBonus, int attackBonus);
+    void increaseStats(int hpBonus, int attackBonus, int fleeBonus);
 
 public:
     Character(std::string name_, int hp_, int attackDamage_, int defense_, int fleeChance_);

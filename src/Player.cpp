@@ -42,7 +42,7 @@ int Player::gainXP(int amount) {
         xp -= xpForLevelUp();
         level++;
         levelsGained++;
-        increaseStats(10, 3);
+        increaseStats(10, 3, 2);
     }
 
     return levelsGained;

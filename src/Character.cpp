@@ -13,10 +13,11 @@ void Character::limitHP() {
 Character::Character(std::string name_, int hp_, int attackDamage_, int defense_, int fleeChance_)
     : name(std::move(name_)), hp(hp_), hpMax(hp_), attackDamage(attackDamage_), defense(defense_), fleeChance(fleeChance_) {}
 
-void Character::increaseStats(int hpBonus, int attackBonus) {
+void Character::increaseStats(int hpBonus, int attackBonus, int fleeBonus) {
     hpMax += hpBonus;
     hp += hpBonus;
     attackDamage += attackBonus;
+    fleeChance += fleeBonus;
     limitHP();
 }
 

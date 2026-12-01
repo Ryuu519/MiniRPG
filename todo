@@ -22,4 +22,4 @@ care sa creasca la lvl up(la player), iar la mobi sa fie static. aceasta logica 
 Gândește-te: dacă XP-ul pentru fiecare nivel crește liniar (level * 50), cât de repede ajunge eroul la nivelul 10?
 Dar dacă folosești level * level * 25? Fă tabelul pe hârtie, ca la armură.
 
-commit msg: moved gameloop functions to game.h and game.cpp, making a cleaner main.cpp
+commit msg: fleeChance increases from player's level up
