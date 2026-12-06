@@ -77,8 +77,11 @@ static void battle(Player& hero, Enemy& enemy) {
         }
 
         if (enemy.isAlive()) {
-            int dmg = enemy.takeTurn(hero);
-            std::cout << enemy.getName() <<" attacks with " << dmg << " damage.\n";
+            TurnResult turn = enemy.takeTurn(hero);
+            if (!turn.message.empty()) {
+                std::cout << turn.message << "\n";
+            }
+            std::cout << enemy.getName() <<" attacks with " << turn.damage << " damage.\n";
         }
     }
 

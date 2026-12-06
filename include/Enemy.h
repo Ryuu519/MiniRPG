@@ -1,5 +1,6 @@
 #pragma once
 #include "Character.h"
+#include "TurnResult.h"
 
 class Enemy : public Character {
 private:
@@ -10,7 +11,7 @@ public:
 
     void showStatus() const override;
 
-    virtual int takeTurn(Character& target);
+    virtual TurnResult takeTurn(Character& target);
 
     int getXpReward() const { return xpReward; }
 };

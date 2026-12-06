@@ -7,13 +7,17 @@ care sa creasca la lvl up(la player), iar la mobi sa fie static. aceasta logica 
 
 4. save-uri intr-un fisier etc.
 
-5. refactorizare din enemy(.h/.cpp) in hell(pentru 7 hells)
+5. refactorizare din enemy(.h/.cpp) in hell (pentru 7 hells)
 
 6. plafon pentru fleeChance
 
 7. sansa diferita la mobi
 
+8. enemy sau abilitate sau item care sa creasca damageul dupa fiecare turn
+
+9. Devil Trigger stat
+
 Gândește-te: dacă XP-ul pentru fiecare nivel crește liniar (level * 50), cât de repede ajunge eroul la nivelul 10?
 Dar dacă folosești level * level * 25? Fă tabelul pe hârtie, ca la armură.
 
-commit msg: fixed bug: double damage of Demon.takeTurn() does not apply 2 x dmg, only text shows 2 x dmg
+commit msg: moved output of enraged from Demon class
