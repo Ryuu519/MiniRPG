@@ -5,13 +5,15 @@
 class Enemy : public Character {
 private:
     int xpReward;
+    int orbsReward;
 
 public:
-    Enemy(std::string name_, int hp_, int attackDamage_, int defense_, int fleeChance_, int xpReward_);
+    Enemy(std::string name_, int hp_, int attackDamage_, int defense_, int fleeChance_, int xpReward_, int orbsReward_);
 
     void showStatus() const override;
 
     virtual TurnResult takeTurn(Character& target);
 
     int getXpReward() const { return xpReward; }
+    int getOrbsReward() const { return orbsReward; }
 };

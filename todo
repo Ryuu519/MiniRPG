@@ -17,7 +17,9 @@ care sa creasca la lvl up(la player), iar la mobi sa fie static. aceasta logica 
 
 9. Devil Trigger stat
 
+10. shop
+
 Gândește-te: dacă XP-ul pentru fiecare nivel crește liniar (level * 50), cât de repede ajunge eroul la nivelul 10?
 Dar dacă folosești level * level * 25? Fă tabelul pe hârtie, ca la armură.
 
-commit msg: moved output of enraged from Demon class
+commit msg: added game currency(red orbs)

@@ -9,6 +9,7 @@ private:
 
     int xp;
     int level;
+    int orbs;
 
     int xpForLevelUp() const;
 
@@ -24,8 +25,12 @@ public:
 
     int gainXP(int amount);
 
+    void addOrbs(int amount);
+    bool spendOrbs(int amount);
+
     int getItemCount() const { return static_cast<int>(inventory.size()); }
     int getLevel() const { return level; }
     int getXP() const { return xp; }
     int getXPForLevelUp() const { return xpForLevelUp(); }
+    int getOrbs() const { return orbs; }
 };

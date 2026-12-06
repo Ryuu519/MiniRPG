@@ -2,12 +2,13 @@
 #include <iostream>
 #include <utility>
 
-Enemy::Enemy(std::string name_, int hp_, int attackDamage_, int defense_, int fleeChance_, int xpReward_)
-        : Character(std::move(name_), hp_, attackDamage_, defense_, fleeChance_), xpReward(xpReward_) {}
+Enemy::Enemy(std::string name_, int hp_, int attackDamage_, int defense_, int fleeChance_, int xpReward_, int orbsReward_)
+        : Character(std::move(name_), hp_, attackDamage_, defense_, fleeChance_), xpReward(xpReward_), orbsReward(orbsReward_) {}
 
 void Enemy::showStatus() const {
         Character::showStatus();
-        std::cout << "Reward: " << xpReward << " XP\n";
+        std::cout << "Reward: " << xpReward << " XP"
+                  << " | " << orbsReward <<" Red Orbs\n";
 }
 
 TurnResult Enemy::takeTurn(Character& target) {

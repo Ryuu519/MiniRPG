@@ -97,13 +97,13 @@ static std::unique_ptr<Enemy> createRandomEnemy() {
 
     switch (enemyChoice) {
         case 1:
-            return std::make_unique<Enemy>("Hell Pride", 30, 8, 5, 5, 25);
+            return std::make_unique<Enemy>("Hell Pride", 30, 8, 5, 5, 25, 25);
         case 2:
-            return std::make_unique<Enemy>("Hell Envy", 40, 12, 8, 5, 50);
+            return std::make_unique<Enemy>("Hell Envy", 40, 12, 8, 5, 50, 50);
         case 3:
-            return std::make_unique<Enemy>("Hell Wrath", 55, 20, 10, 5, 70);
+            return std::make_unique<Enemy>("Hell Wrath", 55, 20, 10, 5, 70, 75);
         default:
-            return std::make_unique<Demon>("Enigma", 20, 15, 5, 10, 30);
+            return std::make_unique<Demon>("Enigma", 20, 15, 5, 10, 30, 55);
     }
 }
 
@@ -145,7 +145,8 @@ void update(char option, bool& isRunning, Player& hero) {
             if (!enemy->isAlive()) {
                 int xpGained = enemy->getXpReward();
                 int levelsGained = hero.gainXP(xpGained);
-                std::cout << hero.getName() << " gains " << xpGained << " XP.\n";
+                hero.addOrbs(enemy->getOrbsReward());
+                std::cout << hero.getName() << " gains " << xpGained << " XP and " << enemy->getOrbsReward() << " Red Orbs.\n";
                 if (levelsGained > 0) {
                     std::cout << "Level up! " << hero.getName() << " is at level " << hero.getLevel() << "!\n";
                 }
