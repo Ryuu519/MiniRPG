@@ -9,6 +9,7 @@ int main () {
     while (state != GameState::Quit) {
         switch (state) {                    // draw
             case GameState::MainMenu: showMenu(); break;
+            case GameState::Shop: showShopMenu(hero); break;
             case GameState::GameOver: showGameOverMenu(); break;
             default: break;
         }

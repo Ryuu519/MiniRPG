@@ -7,6 +7,7 @@
 #include <string>
 #include <memory>
 #include <cctype>
+#include <vector>
 
 static std::string withArticle(const std::string& name) {
     if (name.empty()) return "A";
@@ -26,8 +27,8 @@ Player createHero() {
     Player hero("Ryuu", 100, 15, 5, 10);
 
     // items
-    hero.addItem(Item("Small Potion", 30));
-    hero.addItem(Item("Small Potion", 30));
+    hero.addItem(Item("Small Healing Potion", 30, 0, 0));
+    hero.addItem(Item("Small Healing Potion", 30, 0, 0));
 
     return hero;
 }
@@ -119,20 +120,44 @@ static std::unique_ptr<Enemy> createRandomEnemy() {
     }
 }
 
-// menu part
+static const std::vector<Item>& shopStock() {
+    static const std::vector<Item> stock = {
+        Item("Small Healing Potion", 30, 0, 20),
+        Item("Medium Healing Potion", 60, 0, 45),
+        Item("Defense Potion", 0, 15, 75)
+    };
+    return stock;
+}
 
+// menu part
 void showMenu() {
     std::cout << "1. New fight\n";
     std::cout << "2. Quit game\n";
     std::cout << "3. Hero status\n";
     std::cout << "4. Inventory\n";
     std::cout << "5. Rest\n";
+    std::cout << "6. Shop\n";
 }
 
 void showGameOverMenu() {
     std::cout << "You died!\n";
     std::cout << "1. Try again\n";
     std::cout << "2. Quit\n";
+}
+
+void showShopMenu(const Player& hero) {
+    std::cout << "=== SHOP === (Red Orbs: " << hero.getOrbs() << ")\n";
+    const auto& stock = shopStock();
+    for (int i = 0; i < static_cast<int>(stock.size()); i++) {
+        if (stock[i].getHealAmount()) {
+            std::cout << i + 1 << ". " << stock[i].getName() << " (" << stock[i].getHealAmount() << " HP) - " << stock[i].getPrice() << " Red Orbs\n";
+            continue;
+        }
+        if (stock[i].getDefenseAmount()) {
+            std::cout << i + 1 << ". " << stock[i].getName() << " (" << stock[i].getDefenseAmount() << " DEF) - " << stock[i].getPrice() << " Red Orbs\n";
+        }
+    }
+    std::cout << "0. Back\n";
 }
 
 char inputOption() {
@@ -146,7 +171,6 @@ char inputOption() {
 
     return command[0];
 }
-
 
 static void updateGameOver(char option, GameState& state, Player& hero) {
     switch (option) {
@@ -163,9 +187,43 @@ static void updateGameOver(char option, GameState& state, Player& hero) {
     }
 }
 
+static void buyItem(Player& hero, const Item& item) {
+    if (!hero.spendOrbs(item.getPrice())) {
+        std::cout << "Not enough Red Orbs.\n";
+        return;
+    }
+    hero.addItem(item);
+    std::cout << hero.getName() <<" bought a " << item.getName() << ".\n";
+}
+
+static void updateShop(char option, GameState& state, Player& hero) {
+    switch (option) {
+        case '0':
+            state = GameState::MainMenu;
+            break;
+        default: {
+            const auto& stock = shopStock();
+            int index = option - '1';
+
+            if (index < 0 || index >= static_cast<int>(stock.size())) {
+                std::cout << "Invalid input. Try again!\n";
+                break;
+            }
+
+            buyItem(hero, stock[index]);
+            break;
+        }
+    }
+}
+
 void update(char option, GameState& state, Player& hero) {
     if (state == GameState::GameOver) {
         updateGameOver(option, state, hero);
+        return;
+    }
+
+    if (state == GameState::Shop) {
+        updateShop(option, state, hero);
         return;
     }
 
@@ -223,6 +281,9 @@ void update(char option, GameState& state, Player& hero) {
 
             hero.healHP(hero.getHPMax());
             std::cout << hero.getName() << " rested, HP fully restored.\n";
+            break;
+        case '6':
+            state = GameState::Shop;
             break;
         default:
             std::cout << "Invalid input. Try again!\n";

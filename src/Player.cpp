@@ -11,12 +11,18 @@ void Player::showStatus() const {
     Character::showStatus();
     std::cout << "Level: " << level << " | XP: " << xp <<"/"<< getXPForLevelUp() << "\n";
     std::cout << "Red Orbs: " << orbs << "\n";
-    std::cout << "Potions: " << getItemCount() << "\n";
+    std::cout << "Items: " << getItemCount() << "\n";
 }
 
 void Player::showInventory() const {
     for (int i = 0; i < static_cast<int>(inventory.size()); i++) {
-        std::cout << i+1 << ". " << inventory[i].getName() << " (" << inventory[i].getHealAmount() << " HP)" << "\n";
+        if (inventory[i].getHealAmount()) {
+            std::cout << i + 1 << ". " << inventory[i].getName() << " (" << inventory[i].getHealAmount() << " HP)\n";
+            continue;
+        }
+        if (inventory[i].getDefenseAmount()) {
+            std::cout << i + 1 << ". " << inventory[i].getName() << " (" << inventory[i].getDefenseAmount() << " DEF)\n";
+        }
     }
 }
 
@@ -33,9 +39,14 @@ bool Player::useItem(int index) {
         return false;
     }
 
-    int amount = inventory[index].getHealAmount();
+    if (inventory[index].getHealAmount()) {
+        healHP(inventory[index].getHealAmount());
+    }
+    if (inventory[index].getDefenseAmount()) {
+        increaseDefense(inventory[index].getDefenseAmount());
+    }
+
     inventory.erase(inventory.begin() + index);
-    healHP(amount);
     return true;
 }
 

@@ -21,6 +21,10 @@ void Character::increaseStats(int hpBonus, int attackBonus, int fleeBonus) {
     limitHP();
 }
 
+void Character::increaseDefense(int defBonus) {
+    defense += defBonus;
+}
+
 void Character::showStatus() const{
     std::cout << name << " | HP: " << hp
               << " | Attack Damage: " << attackDamage
