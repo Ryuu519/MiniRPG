@@ -39,6 +39,8 @@ public:
     int takesDamage(int rawDamage);
     AttackResult attack(Character& target, double multiplier = 1.0) const;
 
+    bool isCritChanceMaxed() const;
+
     bool flee() const;
 
     const std::string& getName() const { return name; }

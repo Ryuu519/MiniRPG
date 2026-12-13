@@ -94,6 +94,10 @@ AttackResult Character::attack(Character& target, double multiplier) const {
     return result;
 }
 
+bool Character::isCritChanceMaxed() const {
+    return critChance >= MAX_CRIT_CHANCE;
+}
+
 bool Character::flee() const {
     return randNumber(1, 100) <= fleeChance;
 }

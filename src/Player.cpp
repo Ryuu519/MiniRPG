@@ -20,8 +20,12 @@ void Player::showInventory() const {
             std::cout << i + 1 << ". " << inventory[i].getName() << " (" << inventory[i].getHealAmount() << " HP)\n";
             continue;
         }
+        if (inventory[i].getCritChanceAmount()) {
+            std::cout << i + 1 << ". " << inventory[i].getName() << " (+ " << inventory[i].getCritChanceAmount() << "% Critical Chance)\n";
+            continue;
+        }
         if (inventory[i].getDefenseAmount()) {
-            std::cout << i + 1 << ". " << inventory[i].getName() << " (" << inventory[i].getDefenseAmount() << " DEF)\n";
+            std::cout << i + 1 << ". " << inventory[i].getName() << " (+ " << inventory[i].getDefenseAmount() << " DEF)\n";
         }
     }
 }
@@ -45,6 +49,9 @@ bool Player::useItem(int index) {
     if (inventory[index].getDefenseAmount()) {
         increaseDefense(inventory[index].getDefenseAmount());
     }
+    if (inventory[index].getCritChanceAmount()) {
+        increaseCritChance(inventory[index].getCritChanceAmount());
+    }
 
     inventory.erase(inventory.begin() + index);
     return true;
@@ -57,9 +64,10 @@ bool Player::canUseItem(int index) const{
 
     const Item& item = inventory[index];
     bool healHelps = item.getHealAmount() > 0 && !isFullHP();
+    bool critChanceHelps = item.getCritChanceAmount() > 0 && !isCritChanceMaxed();
     bool defenseHelps = item.getDefenseAmount() > 0;
 
-    return healHelps || defenseHelps;
+    return healHelps || critChanceHelps || defenseHelps;
 }
 
 int Player::gainXP(int amount) {

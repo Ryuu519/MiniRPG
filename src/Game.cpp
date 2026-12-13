@@ -27,8 +27,8 @@ Player createHero() {
     Player hero("Ryuu", 100, 15, 0, 5, 10);
 
     // items
-    hero.addItem(Item("Small Healing Potion", 30, 0, 0));
-    hero.addItem(Item("Small Healing Potion", 30, 0, 0));
+    hero.addItem(Item("Small Healing Potion", 30, 0, 0, 0));
+    hero.addItem(Item("Small Healing Potion", 30, 0, 0, 0));
 
     return hero;
 }
@@ -103,7 +103,7 @@ static void battle(Player& hero, Enemy& enemy) {
     if (hero.isAlive()) {
         std::cout << hero.getName() << " has won!\n";
     } else {
-        std::cout << hero.getName() << " lost!\nGame Over!\n";
+        std::cout << hero.getName() << " lost!\n";
     }
 }
 
@@ -124,9 +124,10 @@ static std::unique_ptr<Enemy> createRandomEnemy() {
 
 static const std::vector<Item>& shopStock() {
     static const std::vector<Item> stock = {
-        Item("Small Healing Potion", 30, 0, 20),
-        Item("Medium Healing Potion", 60, 0, 45),
-        Item("Defense Potion", 0, 15, 75)
+        Item("Small Healing Potion", 30, 0, 0, 20),
+        Item("Medium Healing Potion", 60, 0, 0, 45),
+        Item("Defense Potion", 0, 0, 15, 75),
+        Item("Crit Amulet", 0, 15, 0, 100)
     };
     return stock;
 }
@@ -155,8 +156,12 @@ void showShopMenu(const Player& hero) {
             std::cout << i + 1 << ". " << stock[i].getName() << " (" << stock[i].getHealAmount() << " HP) - " << stock[i].getPrice() << " Red Orbs\n";
             continue;
         }
+        if (stock[i].getCritChanceAmount()) {
+            std::cout << i + 1 << ". " << stock[i].getName() << " (+ " << stock[i].getCritChanceAmount() << "% Critical Chance) - " << stock[i].getPrice() << " Red Orbs\n";
+            continue;
+        }
         if (stock[i].getDefenseAmount()) {
-            std::cout << i + 1 << ". " << stock[i].getName() << " (" << stock[i].getDefenseAmount() << " DEF) - " << stock[i].getPrice() << " Red Orbs\n";
+            std::cout << i + 1 << ". " << stock[i].getName() << " (+ " << stock[i].getDefenseAmount() << " DEF) - " << stock[i].getPrice() << " Red Orbs\n";
         }
     }
     std::cout << "0. Back\n";

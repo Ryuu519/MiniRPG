@@ -17,6 +17,8 @@ sa creasca crit-ul
 
 9. loadout (pe langa inventar) cu logica de equip si unequip
 
+10. enum class cu item effect pentru fiecare tip de item
+
 Gândește-te: dacă XP-ul pentru fiecare nivel crește liniar (level * 50), cât de repede ajunge eroul la nivelul 10?
 Dar dacă folosești level * level * 25? Fă tabelul pe hârtie, ca la armură.
 
