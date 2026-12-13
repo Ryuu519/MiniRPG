@@ -4,8 +4,8 @@
 
 int Player::xpForLevelUp() const { return level * 50; }
 
-Player::Player(std::string name_, int hp_, int attackDamage_, int defense_, int fleeChance_)
-        : Character(std::move(name_), hp_, attackDamage_, defense_, fleeChance_), xp(0), level(1), orbs(0) {}
+Player::Player(std::string name_, int hp_, int attackDamage_,  int critChance_, int defense_, int fleeChance_)
+        : Character(std::move(name_), hp_, attackDamage_,  critChance_, defense_, fleeChance_), xp(0), level(1), orbs(0) {}
 
 void Player::showStatus() const {
     Character::showStatus();
@@ -48,6 +48,18 @@ bool Player::useItem(int index) {
 
     inventory.erase(inventory.begin() + index);
     return true;
+}
+
+bool Player::canUseItem(int index) const{
+    if (index < 0 || index >= static_cast<int>(inventory.size())) {
+        return false;
+    }
+
+    const Item& item = inventory[index];
+    bool healHelps = item.getHealAmount() > 0 && !isFullHP();
+    bool defenseHelps = item.getDefenseAmount() > 0;
+
+    return healHelps || defenseHelps;
 }
 
 int Player::gainXP(int amount) {

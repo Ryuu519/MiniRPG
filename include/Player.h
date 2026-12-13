@@ -14,7 +14,7 @@ private:
     int xpForLevelUp() const;
 
 public:
-    Player(std::string name_, int hp_, int attackDamage_, int defense_, int fleeChance_);
+    Player(std::string name_, int hp_, int attackDamage_,  int critChance_, int defense_, int fleeChance_);
 
     void showStatus() const override;
 
@@ -22,6 +22,7 @@ public:
     void addItem(const Item& item);
     bool hasItems() const;
     bool useItem(int index);
+    bool canUseItem(int index) const;
 
     int gainXP(int amount);
 

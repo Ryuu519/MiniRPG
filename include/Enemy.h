@@ -8,7 +8,7 @@ private:
     int orbsReward;
 
 public:
-    Enemy(std::string name_, int hp_, int attackDamage_, int defense_, int fleeChance_, int xpReward_, int orbsReward_);
+    Enemy(std::string name_, int hp_, int attackDamage_,  int critChance_, int defense_, int fleeChance_, int xpReward_, int orbsReward_);
 
     void showStatus() const override;
 

@@ -2,8 +2,8 @@
 #include <iostream>
 #include <utility>
 
-Enemy::Enemy(std::string name_, int hp_, int attackDamage_, int defense_, int fleeChance_, int xpReward_, int orbsReward_)
-        : Character(std::move(name_), hp_, attackDamage_, defense_, fleeChance_), xpReward(xpReward_), orbsReward(orbsReward_) {}
+Enemy::Enemy(std::string name_, int hp_, int attackDamage_,  int critChance_, int defense_, int fleeChance_, int xpReward_, int orbsReward_)
+        : Character(std::move(name_), hp_, attackDamage_,  critChance_, defense_, fleeChance_), xpReward(xpReward_), orbsReward(orbsReward_) {}
 
 void Enemy::showStatus() const {
         Character::showStatus();
@@ -13,6 +13,8 @@ void Enemy::showStatus() const {
 
 TurnResult Enemy::takeTurn(Character& target) {
         TurnResult result;
-        result.damage = attack(target);
+        AttackResult hit = attack(target);
+        result.damage = hit.damage;
+        result.crit = hit.crit;
         return result;
 }

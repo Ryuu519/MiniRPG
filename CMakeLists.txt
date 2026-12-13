@@ -18,4 +18,5 @@ add_executable(RPG main.cpp
         src/Game.cpp
         include/Demon.h
         src/Demon.cpp
-        include/TurnResult.h)
+        include/TurnResult.h
+        include/AttackResult.h)

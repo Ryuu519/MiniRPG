@@ -24,7 +24,7 @@ static std::string withArticle(const std::string& name) {
 
 Player createHero() {
     // stats
-    Player hero("Ryuu", 100, 15, 5, 10);
+    Player hero("Ryuu", 100, 15, 0, 5, 10);
 
     // items
     hero.addItem(Item("Small Healing Potion", 30, 0, 0));
@@ -40,24 +40,22 @@ static void battle(Player& hero, Enemy& enemy) {
         hero.showStatus();
         enemy.showStatus();
         std::cout << "1. Attack\n";
-        std::cout << "2. Heal\n";
+        std::cout << "2. Items\n";
         std::cout << "3. Flee\n";
         char option = inputOption();
 
         switch (option) {
             case '1': {
-                int dmg = hero.attack(enemy);
-                std::cout << hero.getName() << " attacks with " << dmg << " damage.\n";
+                AttackResult hit = hero.attack(enemy);
+                if (hit.crit) {
+                    std::cout << hero.getName() << " lands a critical strike!\n";
+                }
+                std::cout << hero.getName() << " attacks with " << hit.damage << " damage.\n";
                 break;
             }
             case '2': {
                 if (!hero.hasItems()) {
                     std::cout << "No items left!\n";
-                    continue;
-                }
-
-                if (hero.isFullHP()) {
-                    std::cout << hero.getName() << " is already full HP.\n";
                     continue;
                 }
 
@@ -68,12 +66,13 @@ static void battle(Player& hero, Enemy& enemy) {
                 if (choice == '0') continue;
 
                 int itemIndex = choice - '1';
-                if (!hero.useItem(itemIndex)) {
-                    std::cout << "Invalid item!\n";
+                if (!hero.canUseItem(itemIndex)) {
+                    std::cout << "This item can't be used right now.\n";
                     continue;
                 }
 
-                std::cout << hero.getName() << " used a potion.\n";
+                hero.useItem(itemIndex);
+                std::cout << hero.getName() << " used an item.\n";
                 break;
             }
             case '3': {
@@ -94,6 +93,9 @@ static void battle(Player& hero, Enemy& enemy) {
             if (!turn.message.empty()) {
                 std::cout << turn.message << "\n";
             }
+            if (turn.crit) {
+                std::cout << enemy.getName() << " lands a critical strike!\n";
+            }
             std::cout << enemy.getName() <<" attacks with " << turn.damage << " damage.\n";
         }
     }
@@ -110,13 +112,13 @@ static std::unique_ptr<Enemy> createRandomEnemy() {
 
     switch (enemyChoice) {
         case 1:
-            return std::make_unique<Enemy>("Hell Pride", 30, 8, 5, 5, 25, 25);
+            return std::make_unique<Enemy>("Hell Pride", 30, 8, 15, 5, 5, 25, 25);
         case 2:
-            return std::make_unique<Enemy>("Hell Envy", 40, 12, 8, 5, 50, 50);
+            return std::make_unique<Enemy>("Hell Envy", 40, 12, 15, 8, 5, 50, 50);
         case 3:
-            return std::make_unique<Enemy>("Hell Wrath", 55, 20, 10, 5, 70, 75);
+            return std::make_unique<Enemy>("Hell Wrath", 55, 20, 15, 10, 5, 70, 75);
         default:
-            return std::make_unique<Demon>("Enigma", 20, 15, 5, 10, 30, 55);
+            return std::make_unique<Demon>("Enigma", 20, 15, 0, 8, 5, 30, 55);
     }
 }
 
