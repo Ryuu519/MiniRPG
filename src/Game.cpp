@@ -2,6 +2,7 @@
 #include "../include/Enemy.h"
 #include "../include/Demon.h"
 #include "../include/Utils.h"
+#include "../include/Item.h"
 #include <iostream>
 #include <string>
 #include <memory>
@@ -18,6 +19,17 @@ static std::string withArticle(const std::string& name) {
         default:
             return "A " + name;
     }
+}
+
+Player createHero() {
+    // stats
+    Player hero("Ryuu", 100, 15, 5, 10);
+
+    // items
+    hero.addItem(Item("Small Potion", 30));
+    hero.addItem(Item("Small Potion", 30));
+
+    return hero;
 }
 
 static void battle(Player& hero, Enemy& enemy) {
@@ -110,11 +122,17 @@ static std::unique_ptr<Enemy> createRandomEnemy() {
 // menu part
 
 void showMenu() {
-    std::cout << "1. New game\n";
+    std::cout << "1. New fight\n";
     std::cout << "2. Quit game\n";
     std::cout << "3. Hero status\n";
     std::cout << "4. Inventory\n";
     std::cout << "5. Rest\n";
+}
+
+void showGameOverMenu() {
+    std::cout << "You died!\n";
+    std::cout << "1. Try again\n";
+    std::cout << "2. Quit\n";
 }
 
 char inputOption() {
@@ -129,7 +147,28 @@ char inputOption() {
     return command[0];
 }
 
-void update(char option, bool& isRunning, Player& hero) {
+
+static void updateGameOver(char option, GameState& state, Player& hero) {
+    switch (option) {
+        case '1':
+            hero = createHero();
+            state = GameState::MainMenu;
+            break;
+        case '2':
+            state = GameState::Quit;
+            break;
+        default:
+            std::cout << "Invalid input. Try again!\n";
+            break;
+    }
+}
+
+void update(char option, GameState& state, Player& hero) {
+    if (state == GameState::GameOver) {
+        updateGameOver(option, state, hero);
+        return;
+    }
+
     switch(option) {
         case '1': {
             if (!hero.isAlive()) {
@@ -141,6 +180,10 @@ void update(char option, bool& isRunning, Player& hero) {
 
             auto enemy = createRandomEnemy();
             battle(hero, *enemy);
+
+            if (!hero.isAlive()) {
+                state = GameState::GameOver;
+            }
 
             if (!enemy->isAlive()) {
                 int xpGained = enemy->getXpReward();
@@ -155,7 +198,7 @@ void update(char option, bool& isRunning, Player& hero) {
             break;
         }
         case '2':
-            isRunning = false;
+            state = GameState::Quit;
             break;
         case '3':
             hero.showStatus();

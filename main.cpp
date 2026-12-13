@@ -1,21 +1,20 @@
 #include <iostream>
 #include "include/Game.h"
-#include "include/Player.h"
-#include "include/Item.h"
 
 int main () {
-    bool isRunning = true;
-
-    Player hero("Ryuu", 100, 15, 5, 10);
-
-    hero.addItem(Item("Small Potion", 30));
-    hero.addItem(Item("Small Potion", 30));
+    auto state = GameState::MainMenu;
+    Player hero = createHero();
 
     // game-loop
-    while (isRunning) {
-        showMenu();                             // draw
-        char option = inputOption();            // input
-        update(option, isRunning, hero);  // update
+    while (state != GameState::Quit) {
+        switch (state) {                    // draw
+            case GameState::MainMenu: showMenu(); break;
+            case GameState::GameOver: showGameOverMenu(); break;
+            default: break;
+        }
+
+        char option = inputOption();        // input
+        update(option, state, hero);  // update
     }
 
     std::cout << "Goodbye!\n";
