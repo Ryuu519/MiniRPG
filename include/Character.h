@@ -14,6 +14,8 @@ private:
     int defense;
     int fleeChance;
 
+    void limitFleeChance();
+
 protected:
     void increaseStats(int hpBonus, int attackBonus, int fleeBonus);
     void increaseDefense(int defBonus);

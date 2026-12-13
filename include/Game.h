@@ -11,7 +11,3 @@ void showShopMenu(const Player& hero);
 
 char inputOption();
 void update(char option, GameState& state, Player& hero);
-
-
-
-

@@ -10,6 +10,11 @@ void Character::limitHP() {
     if (hp > hpMax) hp = hpMax;
 }
 
+void Character::limitFleeChance() {
+    if (fleeChance < 0) fleeChance = 0;
+    if (fleeChance > 100) fleeChance = 100;
+}
+
 Character::Character(std::string name_, int hp_, int attackDamage_, int defense_, int fleeChance_)
     : name(std::move(name_)), hp(hp_), hpMax(hp_), attackDamage(attackDamage_), defense(defense_), fleeChance(fleeChance_) {}
 
@@ -19,6 +24,7 @@ void Character::increaseStats(int hpBonus, int attackBonus, int fleeBonus) {
     attackDamage += attackBonus;
     fleeChance += fleeBonus;
     limitHP();
+    limitFleeChance();
 }
 
 void Character::increaseDefense(int defBonus) {
