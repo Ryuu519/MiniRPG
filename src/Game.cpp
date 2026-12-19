@@ -3,6 +3,8 @@
 #include "../include/Demon.h"
 #include "../include/Utils.h"
 #include "../include/Item.h"
+#include "../include/EnemyData.h"
+#include "../include/DataLoader.h"
 #include <iostream>
 #include <string>
 #include <memory>
@@ -109,19 +111,31 @@ static void battle(Player& hero, Enemy& enemy) {
     }
 }
 
-static std::unique_ptr<Enemy> createRandomEnemy() {
-    int enemyChoice = randNumber(1, 4);
-
-    switch (enemyChoice) {
-        case 1:
-            return std::make_unique<Enemy>("Hell Pride", 30, 8, 15, 5, 5, 25, 25);
-        case 2:
-            return std::make_unique<Enemy>("Hell Envy", 40, 12, 15, 8, 5, 50, 50);
-        case 3:
-            return std::make_unique<Enemy>("Hell Wrath", 55, 20, 15, 10, 5, 70, 75);
-        default:
-            return std::make_unique<Demon>("Enigma", 20, 15, 0, 8, 5, 30, 55);
+static std::unique_ptr<Enemy> createEnemy(const EnemyData& data) {
+    if (data.type == "demon") {
+        return std::make_unique<Demon>(data.name, data.hp, data.attack,
+                                       data.crit, data.defense,
+                                       data.flee, data.xp, data.orbs);
     }
+    return std::make_unique<Enemy>(data.name, data.hp, data.attack,
+                                   data.crit, data.defense,
+                                   data.flee, data.xp, data.orbs);
+}
+
+static const std::vector<EnemyData>& enemyPool() {
+    static std::vector<EnemyData> pool = [] {
+        std::vector<EnemyData> data;
+        loadEnemies("data/enemies.txt", data);
+        return data;
+    }();
+    return pool;
+}
+
+static std::unique_ptr<Enemy> createRandomEnemy() {
+    const auto& pool = enemyPool();
+    if (pool.empty()) return nullptr;
+    int index = randNumber(0, static_cast<int>(pool.size() - 1));
+    return createEnemy(pool[index]);
 }
 
 struct ShopEntry {
@@ -196,9 +210,7 @@ char inputOption() {
     std::cout << "> ";
     std::getline(std::cin, command);
 
-    if (command.empty()) {
-        return ' ';
-    }
+    if (command.empty()) return ' ';
 
     return command[0];
 }
@@ -277,6 +289,11 @@ void update(char option, GameState& state, Player& hero) {
             std::cout << "New adventure starting!\n";
 
             auto enemy = createRandomEnemy();
+            if (!enemy) {
+                std::cout << "No enemies available (check data/enemies.txt).\n";
+                break;
+            }
+
             battle(hero, *enemy);
 
             if (!hero.isAlive()) {

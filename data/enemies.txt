@@ -1,0 +1,5 @@
+# type;name;hp;attack;crit;defense;flee;xp;orbs
+type=enemy;name=Hell Pride;hp=30;attack=8;crit=15;defense=5;flee=5;xp=25;orbs=25
+type=enemy;name=Hell Envy;hp=40;attack=12;crit=15;defense=8;flee=5;xp=50;orbs=50
+type=enemy;name=Hell Wrath;hp=55;attack=20;crit=15;defense=10;flee=5;xp=70;orbs=75
+type=enemy;name=Enigma;hp=20;attack=15;crit=0;defense=8;flee=5;xp=30;orbs=55

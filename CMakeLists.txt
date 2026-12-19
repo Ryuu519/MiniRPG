@@ -19,4 +19,9 @@ add_executable(RPG main.cpp
         include/Demon.h
         src/Demon.cpp
         include/TurnResult.h
-        include/AttackResult.h)
+        include/AttackResult.h
+        include/EnemyData.h
+        include/DataLoader.h
+        src/DataLoader.cpp)
+
+file(COPY data DESTINATION ${CMAKE_BINARY_DIR})
