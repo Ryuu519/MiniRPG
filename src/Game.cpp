@@ -9,6 +9,8 @@
 #include <cctype>
 #include <vector>
 
+constexpr int INFINITE_STOCK = -1;
+
 static std::string withArticle(const std::string& name) {
     if (name.empty()) return "A";
 
@@ -129,8 +131,8 @@ struct ShopEntry {
 
 static std::vector<ShopEntry> createShopStock() {
     return {
-        {Item("Small Healing Potion", 30, 0, 0, 20), 10},
-        {Item("Medium Healing Potion", 60, 0, 0, 45), 5},
+        {Item("Small Healing Potion", 30, 0, 0, 20), INFINITE_STOCK},
+        {Item("Medium Healing Potion", 60, 0, 0, 45), INFINITE_STOCK},
         {Item("Defense Potion", 0, 0, 15, 75), 4},
         {Item("Crit Amulet", 0, 15, 0, 100), 2}
     };
@@ -161,20 +163,29 @@ void showGameOverMenu() {
     std::cout << "2. Quit\n";
 }
 
+static std::string stockLabel(int quantity) {
+    if (quantity == INFINITE_STOCK) return "";
+    if (quantity == 0) return " - SOLD OUT!";
+    return " (quantity: " + std::to_string(quantity) + ")";
+}
+
 void showShopMenu(const Player& hero) {
     std::cout << "=== SHOP === (Red Orbs: " << hero.getOrbs() << ")\n";
     const auto& stock = shopStock();
     for (int i = 0; i < static_cast<int>(stock.size()); i++) {
         if (stock[i].item.getHealAmount()) {
-            std::cout << i + 1 << ". " << stock[i].item.getName() << " (" << stock[i].item.getHealAmount() << " HP) - " << stock[i].item.getPrice() << " Red Orbs (quantity: " << stock[i].quantity << ")\n";
+            std::cout << i + 1 << ". " << stock[i].item.getName() << " (" << stock[i].item.getHealAmount() << " HP) - "
+            << stock[i].item.getPrice() << " Red Orbs" << stockLabel(stock[i].quantity) << "\n";
             continue;
         }
         if (stock[i].item.getCritChanceAmount()) {
-            std::cout << i + 1 << ". " << stock[i].item.getName() << " (+ " << stock[i].item.getCritChanceAmount() << "% Critical Chance) - " << stock[i].item.getPrice() << " Red Orbs (quantity: " << stock[i].quantity << ")\n";
+            std::cout << i + 1 << ". " << stock[i].item.getName() << " (+ " << stock[i].item.getCritChanceAmount() << "% Critical Chance) - "
+            << stock[i].item.getPrice() << " Red Orbs" << stockLabel(stock[i].quantity) << "\n";
             continue;
         }
         if (stock[i].item.getDefenseAmount()) {
-            std::cout << i + 1 << ". " << stock[i].item.getName() << " (+ " << stock[i].item.getDefenseAmount() << " DEF) - " << stock[i].item.getPrice() << " Red Orbs (quantity: " << stock[i].quantity << ")\n";
+            std::cout << i + 1 << ". " << stock[i].item.getName() << " (+ " << stock[i].item.getDefenseAmount() << " DEF) - "
+            << stock[i].item.getPrice() << " Red Orbs" << stockLabel(stock[i].quantity) << "\n";
         }
     }
     std::cout << "0. Back\n";
@@ -234,12 +245,12 @@ static void updateShop(char option, GameState& state, Player& hero) {
 
             ShopEntry& entry = stock[index];
 
-            if (entry.quantity <= 0) {
+            if (entry.quantity == 0) {
                 std::cout << "Sold out!\n";
                 break;
             }
 
-            if (buyItem(hero, entry.item)) entry.quantity--;
+            if (buyItem(hero, entry.item) && entry.quantity != INFINITE_STOCK) entry.quantity--;
             break;
         }
     }
