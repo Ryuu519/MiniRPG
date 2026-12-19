@@ -22,4 +22,7 @@ sa creasca crit-ul
 Gândește-te: dacă XP-ul pentru fiecare nivel crește liniar (level * 50), cât de repede ajunge eroul la nivelul 10?
 Dar dacă folosești level * level * 25? Fă tabelul pe hârtie, ca la armură.
 
+Stoc nelimitat pentru poțiunile mici: o convenție simplă e quantity = -1 pentru "infinit",
+dar atunci verifici quantity == 0, nu <= 0, și scazi doar dacă quantity > 0.
+
 commit msg: changed isRunning boolean into a enum class for GameState and changed the game over logic

@@ -122,14 +122,27 @@ static std::unique_ptr<Enemy> createRandomEnemy() {
     }
 }
 
-static const std::vector<Item>& shopStock() {
-    static const std::vector<Item> stock = {
-        Item("Small Healing Potion", 30, 0, 0, 20),
-        Item("Medium Healing Potion", 60, 0, 0, 45),
-        Item("Defense Potion", 0, 0, 15, 75),
-        Item("Crit Amulet", 0, 15, 0, 100)
+struct ShopEntry {
+    Item item;
+    int quantity;
+};
+
+static std::vector<ShopEntry> createShopStock() {
+    return {
+        {Item("Small Healing Potion", 30, 0, 0, 20), 10},
+        {Item("Medium Healing Potion", 60, 0, 0, 45), 5},
+        {Item("Defense Potion", 0, 0, 15, 75), 4},
+        {Item("Crit Amulet", 0, 15, 0, 100), 2}
     };
+}
+
+static std::vector<ShopEntry>& shopStock() {
+    static std::vector<ShopEntry> stock = createShopStock();
     return stock;
+}
+
+static void resetShop() {
+    shopStock() = createShopStock();
 }
 
 // menu part
@@ -152,16 +165,16 @@ void showShopMenu(const Player& hero) {
     std::cout << "=== SHOP === (Red Orbs: " << hero.getOrbs() << ")\n";
     const auto& stock = shopStock();
     for (int i = 0; i < static_cast<int>(stock.size()); i++) {
-        if (stock[i].getHealAmount()) {
-            std::cout << i + 1 << ". " << stock[i].getName() << " (" << stock[i].getHealAmount() << " HP) - " << stock[i].getPrice() << " Red Orbs\n";
+        if (stock[i].item.getHealAmount()) {
+            std::cout << i + 1 << ". " << stock[i].item.getName() << " (" << stock[i].item.getHealAmount() << " HP) - " << stock[i].item.getPrice() << " Red Orbs (quantity: " << stock[i].quantity << ")\n";
             continue;
         }
-        if (stock[i].getCritChanceAmount()) {
-            std::cout << i + 1 << ". " << stock[i].getName() << " (+ " << stock[i].getCritChanceAmount() << "% Critical Chance) - " << stock[i].getPrice() << " Red Orbs\n";
+        if (stock[i].item.getCritChanceAmount()) {
+            std::cout << i + 1 << ". " << stock[i].item.getName() << " (+ " << stock[i].item.getCritChanceAmount() << "% Critical Chance) - " << stock[i].item.getPrice() << " Red Orbs (quantity: " << stock[i].quantity << ")\n";
             continue;
         }
-        if (stock[i].getDefenseAmount()) {
-            std::cout << i + 1 << ". " << stock[i].getName() << " (+ " << stock[i].getDefenseAmount() << " DEF) - " << stock[i].getPrice() << " Red Orbs\n";
+        if (stock[i].item.getDefenseAmount()) {
+            std::cout << i + 1 << ". " << stock[i].item.getName() << " (+ " << stock[i].item.getDefenseAmount() << " DEF) - " << stock[i].item.getPrice() << " Red Orbs (quantity: " << stock[i].quantity << ")\n";
         }
     }
     std::cout << "0. Back\n";
@@ -183,6 +196,7 @@ static void updateGameOver(char option, GameState& state, Player& hero) {
     switch (option) {
         case '1':
             hero = createHero();
+            resetShop();
             state = GameState::MainMenu;
             break;
         case '2':
@@ -194,13 +208,14 @@ static void updateGameOver(char option, GameState& state, Player& hero) {
     }
 }
 
-static void buyItem(Player& hero, const Item& item) {
+static bool buyItem(Player& hero, const Item& item) {
     if (!hero.spendOrbs(item.getPrice())) {
         std::cout << "Not enough Red Orbs.\n";
-        return;
+        return false;
     }
     hero.addItem(item);
     std::cout << hero.getName() <<" bought a " << item.getName() << ".\n";
+    return true;
 }
 
 static void updateShop(char option, GameState& state, Player& hero) {
@@ -209,7 +224,7 @@ static void updateShop(char option, GameState& state, Player& hero) {
             state = GameState::MainMenu;
             break;
         default: {
-            const auto& stock = shopStock();
+            auto& stock = shopStock();
             int index = option - '1';
 
             if (index < 0 || index >= static_cast<int>(stock.size())) {
@@ -217,7 +232,14 @@ static void updateShop(char option, GameState& state, Player& hero) {
                 break;
             }
 
-            buyItem(hero, stock[index]);
+            ShopEntry& entry = stock[index];
+
+            if (entry.quantity <= 0) {
+                std::cout << "Sold out!\n";
+                break;
+            }
+
+            if (buyItem(hero, entry.item)) entry.quantity--;
             break;
         }
     }
