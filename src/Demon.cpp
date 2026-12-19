@@ -8,7 +8,7 @@ TurnResult Demon::takeTurn(Character& target) {
     TurnResult result;
 
     if (getHP() * 2 < getHPMax()) {
-        result.message = getName() + " is enraged!";
+        result.message = getName() + " is enraged! The damage is doubled.";
         AttackResult hit = attack(target, 2.0);
         result.damage = hit.damage;
         result.crit = hit.crit;

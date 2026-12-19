@@ -24,4 +24,4 @@ sa creasca crit-ul
 Gândește-te: dacă XP-ul pentru fiecare nivel crește liniar (level * 50), cât de repede ajunge eroul la nivelul 10?
 Dar dacă folosești level * level * 25? Fă tabelul pe hârtie, ca la armură.
 
-commit msg: changed isRunning boolean into a enum class for GameState and changed the game over logic
+commit msg: 

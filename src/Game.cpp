@@ -125,7 +125,11 @@ static std::unique_ptr<Enemy> createEnemy(const EnemyData& data) {
 static const std::vector<EnemyData>& enemyPool() {
     static std::vector<EnemyData> pool = [] {
         std::vector<EnemyData> data;
-        loadEnemies("data/enemies.txt", data);
+        std::string error;
+        if (!loadEnemies("data/enemies.txt", data, error)) {
+            if (error.empty()) error = "unknown error";
+            std::cout << "Could not load enemies: " << error << "\n";
+        }
         return data;
     }();
     return pool;

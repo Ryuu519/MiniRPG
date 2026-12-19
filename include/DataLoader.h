@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 #include <vector>
-#include "../include/EnemyData.h"
+#include "EnemyData.h"
 
 bool isValidEnemyType(const std::string& type);
-bool loadEnemies(const std::string& path, std::vector<EnemyData>& out);
+bool loadEnemies(const std::string& path, std::vector<EnemyData>& out, std::string& error);
