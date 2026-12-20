@@ -138,8 +138,20 @@ static const std::vector<EnemyData>& enemyPool() {
 static std::unique_ptr<Enemy> createRandomEnemy() {
     const auto& pool = enemyPool();
     if (pool.empty()) return nullptr;
-    int index = randNumber(0, static_cast<int>(pool.size() - 1));
-    return createEnemy(pool[index]);
+
+    int total = 0;
+    for (const auto& e : pool) total += e.weight;
+
+    int roll = randNumber(1, total);
+
+    for (const auto& e: pool) {
+        roll -= e.weight;
+        if (roll <= 0) {
+            return createEnemy(e);
+        }
+    }
+
+    return nullptr; // safety net
 }
 
 struct ShopEntry {

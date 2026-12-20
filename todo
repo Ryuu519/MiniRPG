@@ -21,7 +21,9 @@ sa creasca crit-ul
 
 11. sa adaug in DataLoader o functie de verificare pt enemy type
 
+12. sa adaug mai multe tipuri de enemy (asap) si sa nu mai pun atatia inamici la Enemy simplu
+
 Gândește-te: dacă XP-ul pentru fiecare nivel crește liniar (level * 50), cât de repede ajunge eroul la nivelul 10?
 Dar dacă folosești level * level * 25? Fă tabelul pe hârtie, ca la armură.
 
-commit msg: 
+commit msg:

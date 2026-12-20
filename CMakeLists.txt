@@ -22,6 +22,7 @@ add_executable(RPG main.cpp
         include/AttackResult.h
         include/EnemyData.h
         include/DataLoader.h
-        src/DataLoader.cpp)
+        src/DataLoader.cpp
+        include/ItemData.h)
 
 file(COPY data DESTINATION ${CMAKE_BINARY_DIR})

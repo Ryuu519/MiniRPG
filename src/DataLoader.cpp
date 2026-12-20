@@ -95,7 +95,8 @@ bool loadEnemies(const std::string& path, std::vector<EnemyData>& out, std::stri
                && readInt(fields, "defense", data.defense, error)
                && readInt(fields, "flee", data.flee, error)
                && readInt(fields, "xp", data.xp, error)
-               && readInt(fields, "orbs", data.orbs, error);
+               && readInt(fields, "orbs", data.orbs, error)
+               && readInt(fields, "weight", data.weight, error);
 
         if (!ok) {
             error =  where + error;
@@ -103,27 +104,31 @@ bool loadEnemies(const std::string& path, std::vector<EnemyData>& out, std::stri
         }
 
         if (data.hp <= 0) {
-            error =  where + "hp must be positive";
+            error = where + "hp must be positive";
             return false;
         }
         if (data.attack <= 0) {
-            error =  where + "attack must be positive";
+            error = where + "attack must be positive";
             return false;
         }
         if (data.defense < 0) {
-            error =  where + "defense must not be negative";
+            error = where + "defense must not be negative";
             return false;
         }
         if (data.xp < 0) {
-            error =  where + "xp must not be negative";
+            error = where + "xp must not be negative";
             return false;
         }
         if (data.orbs < 0) {
-            error =  where + "orbs must not be negative";
+            error = where + "orbs must not be negative";
+            return false;
+        }
+        if (data.weight <= 0) {
+            error = where + "weight must be positive";
             return false;
         }
         if (!isValidEnemyType(data.type)) {
-            error =  where + "not a valid enemy type";
+            error = where + "not a valid enemy type";
             return false;
         }
 
