@@ -4,14 +4,13 @@
 #include "../include/Utils.h"
 #include "../include/Item.h"
 #include "../include/EnemyData.h"
+#include "../include/ItemData.h"
 #include "../include/DataLoader.h"
 #include <iostream>
 #include <string>
 #include <memory>
 #include <cctype>
 #include <vector>
-
-constexpr int INFINITE_STOCK = -1;
 
 static std::string withArticle(const std::string& name) {
     if (name.empty()) return "A";
@@ -154,18 +153,32 @@ static std::unique_ptr<Enemy> createRandomEnemy() {
     return nullptr; // safety net
 }
 
+static const std::vector<ItemData>& itemPool() {
+    static std::vector<ItemData> pool = [] {
+        std::vector<ItemData> data;
+        std::string error;
+        if (!loadItems("data/items.txt", data, error)) {
+            if (error.empty()) error = "unknown error";
+            std::cout << "Could not load items: " << error << "\n";
+        }
+        return data;
+    }();
+    return pool;
+}
+
 struct ShopEntry {
     Item item;
     int quantity;
 };
 
 static std::vector<ShopEntry> createShopStock() {
-    return {
-        {Item("Small Healing Potion", 30, 0, 0, 20), INFINITE_STOCK},
-        {Item("Medium Healing Potion", 60, 0, 0, 45), INFINITE_STOCK},
-        {Item("Defense Potion", 0, 0, 15, 75), 4},
-        {Item("Crit Amulet", 0, 15, 0, 100), 2}
-    };
+    std::vector<ShopEntry> stock;
+
+    for (const auto& data : itemPool()) {
+        stock.push_back({Item(data.name, data.heal, data.crit, data.def, data.price), data.quantity});
+    }
+
+    return stock;
 }
 
 static std::vector<ShopEntry>& shopStock() {
@@ -202,6 +215,9 @@ static std::string stockLabel(int quantity) {
 void showShopMenu(const Player& hero) {
     std::cout << "=== SHOP === (Red Orbs: " << hero.getOrbs() << ")\n";
     const auto& stock = shopStock();
+
+    if (stock.empty()) std::cout << "The shop is empty.\n";
+
     for (int i = 0; i < static_cast<int>(stock.size()); i++) {
         if (stock[i].item.getHealAmount()) {
             std::cout << i + 1 << ". " << stock[i].item.getName() << " (" << stock[i].item.getHealAmount() << " HP) - "

@@ -4,5 +4,6 @@
 struct EnemyData {
     std::string type;
     std::string name;
-    int hp = 0, attack = 0, crit = 0, defense = 0, flee = 0, xp = 0, orbs = 0, weight = 1;
+    int hp = 0, attack = 0, defense = 0, xp = 0, orbs = 0, weight = 1;
+    int crit = 0, flee = 0;
 };
