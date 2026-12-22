@@ -105,6 +105,22 @@ static bool parseFields(const std::string& line,
     return true;
 }
 
+static std::string linePrefix(const int lineNumber) {
+    return "line " + std::to_string(lineNumber) + ": ";
+}
+
+static bool nextValidLine(std::ifstream& in, std::string& line, int& lineNumber, char commentChar = '#') {
+    while (std::getline(in, line)) {
+        if (!line.empty() && line.back() == '\r') line.pop_back();
+        lineNumber++;
+
+        if (line.empty() || line[0] == commentChar) continue;
+
+        return true;
+    }
+    return false;
+}
+
 bool loadEnemies(const std::string& path, std::vector<EnemyData>& out, std::string& error) {
     error.clear();
 
@@ -116,17 +132,8 @@ bool loadEnemies(const std::string& path, std::vector<EnemyData>& out, std::stri
 
     std::vector<EnemyData> result;
     std::string line;
-
     int lineNumber = 0;
-    while (std::getline(in, line)) {
-        if (!line.empty() && line.back() == '\r') line.pop_back();
-
-        lineNumber++;
-
-        if (line.empty() || line[0] == '#') continue;
-
-        const std::string where = "line " + std::to_string(lineNumber) + ": ";
-
+    while (nextValidLine(in, line, lineNumber)) {
         std::map<std::string, std::string> fields;
         EnemyData data;
         bool ok = parseFields(line, fields, error)
@@ -143,35 +150,35 @@ bool loadEnemies(const std::string& path, std::vector<EnemyData>& out, std::stri
                && readInt(fields, "weight", data.weight, error);
 
         if (!ok) {
-            error =  where + error;
+            error =  linePrefix(lineNumber) + error;
             return false;
         }
         if (data.hp <= 0) {
-            error = where + "hp must be positive";
+            error = linePrefix(lineNumber) + "hp must be positive";
             return false;
         }
         if (data.attack <= 0) {
-            error = where + "attack must be positive";
+            error = linePrefix(lineNumber) + "attack must be positive";
             return false;
         }
         if (data.defense < 0) {
-            error = where + "defense must not be negative";
+            error = linePrefix(lineNumber) + "defense must not be negative";
             return false;
         }
         if (data.xp < 0) {
-            error = where + "xp must not be negative";
+            error = linePrefix(lineNumber) + "xp must not be negative";
             return false;
         }
         if (data.orbs < 0) {
-            error = where + "orbs must not be negative";
+            error = linePrefix(lineNumber) + "orbs must not be negative";
             return false;
         }
         if (data.weight <= 0) {
-            error = where + "weight must be positive";
+            error = linePrefix(lineNumber) + "weight must be positive";
             return false;
         }
         if (!isValidEnemyType(data.type)) {
-            error = where + "not a valid enemy type";
+            error = linePrefix(lineNumber) + "not a valid enemy type";
             return false;
         }
 
@@ -193,17 +200,8 @@ bool loadItems(const std::string& path, std::vector<ItemData>& out, std::string 
 
     std::vector<ItemData> result;
     std::string line;
-
     int lineNumber = 0;
-    while (std::getline(in, line)) {
-        if (!line.empty() && line.back() == '\r') line.pop_back();
-
-        lineNumber++;
-
-        if (line.empty() || line[0] == '#') continue;
-
-        const std::string where = "line " + std::to_string(lineNumber) + ": ";
-
+    while (nextValidLine(in, line, lineNumber)) {
         std::map<std::string, std::string> fields;
         ItemData data;
         bool ok = parseFields(line, fields, error)
@@ -216,31 +214,31 @@ bool loadItems(const std::string& path, std::vector<ItemData>& out, std::string 
                && readOptionalInt(fields, "def", data.def, error);
 
         if (!ok) {
-            error =  where + error;
+            error = linePrefix(lineNumber) + error;
             return false;
         }
         if (data.price <= 0) {
-            error = where + "price must be positive";
+            error = linePrefix(lineNumber) + "price must be positive";
             return false;
         }
         if (data.quantity < INFINITE_STOCK) {
-            error = where + "quantity must be -1 (INFINITE_STOCK) or 0 or more";
+            error = linePrefix(lineNumber) + "quantity must be -1 (unlimited) or 0 or more";
             return false;
         }
         if (data.heal == 0 && data.def == 0 && data.crit == 0) {
-            error = where + "item has no effects";
+            error = linePrefix(lineNumber) + "item has no effects";
             return false;
         }
         if (data.heal < 0) {
-            error = where + "heal must not be negative";
+            error = linePrefix(lineNumber) + "heal must not be negative";
             return false;
         }
         if (data.crit < 0) {
-            error = where + "crit must not be negative";
+            error = linePrefix(lineNumber) + "crit must not be negative";
             return false;
         }
         if (data.def < 0) {
-            error = where + "defense must not be negative";
+            error = linePrefix(lineNumber) + "defense must not be negative";
             return false;
         }
 

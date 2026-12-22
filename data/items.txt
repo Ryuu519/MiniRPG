@@ -1,4 +1,4 @@
-# name;heal;crit;def;price;quantity
+# fields: name, price, quantity (required); heal, crit, def (optional)
 # quantity: -1 = unlimited, 0 = sold out, N = N pieces
 name=Small Healing Potion;heal=30;price=20;quantity=-1
 name=Medium Healing Potion;heal=60;price=45;quantity=-1

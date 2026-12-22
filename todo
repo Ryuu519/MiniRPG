@@ -28,4 +28,7 @@ sa creasca crit-ul
 Gândește-te: dacă XP-ul pentru fiecare nivel crește liniar (level * 50), cât de repede ajunge eroul la nivelul 10?
 Dar dacă folosești level * level * 25? Fă tabelul pe hârtie, ca la armură.
 
+Același cod în loadEnemies și loadItems: deschiderea fișierului, lineNumber, \r, comentarii și where sunt copiate.
+Acum că ambele merg, e momentul bun să le extragi dacă vrei, dar nu e urgent.
+
 commit msg:
