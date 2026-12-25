@@ -19,13 +19,13 @@ void Player::showStatus() const {
 std::string Player::activateDT() {
     if (isDTActive()) {
         stopDT();
-        return "Devil Trigger has been deactivated!";
+        return getName() + "'s Devil Trigger has been deactivated!";
     }
     if (getTriggerGauge() >= DT_PLAYER_MIN_GAUGE) {
         startDT();
-        return "Devil Trigger has been activated!";
+        return getName() + "'s Devil Trigger has been activated!";
     }
-    return "Devil Trigger needs at least 50 DT gauge (you have " + std::to_string(getTriggerGauge()) + ").";
+    return "Devil Trigger needs at least " + std::to_string(DT_PLAYER_MIN_GAUGE) + " DT gauge (you have " + std::to_string(getTriggerGauge()) + ").";
 }
 
 void Player::showInventory() const {

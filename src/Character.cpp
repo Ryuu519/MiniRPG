@@ -42,7 +42,7 @@ void Character::useDTGauge() {
     triggerGauge -= DT_GAUGE_COST_PER_ATTACK;
     limitTriggerGauge();
 
-    if (triggerGauge == 0) statusDT = false;
+    if (triggerGauge == 0) stopDT();
 }
 
 Character::Character(std::string name_, int hp_, int attackDamage_, int critChance_, int defense_, int fleeChance_)
@@ -84,10 +84,7 @@ void Character::stopDT() {
 }
 
 void Character::showStatus() const{
-    std::string dtStatus;
-    if (statusDT) dtStatus = "active";
-    else dtStatus = "inactive";
-
+    const char* dtStatus = statusDT ? "active" : "inactive";
     std::cout << name << " | HP: " << hp
               << " | Attack Damage: " << attackDamage
               << " | Critical Chance: " << critChance << "%"
@@ -100,7 +97,7 @@ void Character::showStatus() const{
 std::string Character::activateDT() {
     if (isDTActive()) return "Devil Trigger is already active.";
     if (hp * 3 < hpMax && triggerGauge >= DT_ENEMY_MIN_GAUGE) {
-        statusDT = true;
+        startDT();
         return "Devil Trigger has been activated!";
     }
     return "Devil Trigger cannot be activated right now.";
@@ -112,7 +109,7 @@ bool Character::isDTActive() const {
 
 bool Character::endDT() {
     if (!isDTActive()) return false;
-    statusDT = false;
+    stopDT();
     return true;
 }
 

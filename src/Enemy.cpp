@@ -4,7 +4,7 @@
 
 std::string Enemy::tryActivateDT() {
         const bool dtStatusBefore = isDTActive();
-        std::string message = activateDT();
+        std::string message = getName() + "'s " + activateDT();
         if (dtStatusBefore != isDTActive()) return message;
         return "";
 }

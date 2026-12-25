@@ -15,9 +15,7 @@
 static std::string withArticle(const std::string& name) {
     if (name.empty()) return "A";
 
-    char firstLetter = static_cast<char>(std::tolower(static_cast<unsigned char>(name[0])));
-
-    switch (firstLetter) {
+    switch (static_cast<char>(std::tolower(static_cast<unsigned char>(name[0])))) {
         case 'a': case 'e': case 'i': case 'o': case 'u':
             return "An " + name;
         default:
@@ -46,9 +44,8 @@ static void battle(Player& hero, Enemy& enemy) {
         std::cout << "2. Devil Trigger (ON/OFF)\n";
         std::cout << "3. Items\n";
         std::cout << "4. Flee\n";
-        char option = inputOption();
 
-        switch (option) {
+        switch (inputOption()) {
             case '1': {
                 AttackResult hit = hero.attack(enemy);
                 if (hit.crit) {
@@ -57,7 +54,7 @@ static void battle(Player& hero, Enemy& enemy) {
                 std::cout << hero.getName() << " attacks with " << hit.damage << " damage.\n";
 
                 if (hit.healed > 0) std::cout << hero.getName() << " heals for " << hit.healed << " HP.\n";
-                if (hit.dtEnded) std::cout << "Devil Trigger has ended.\n";
+                if (hit.dtEnded) std::cout << hero.getName() << "'s Devil Trigger has ended.\n";
 
                 break;
             }
@@ -111,7 +108,7 @@ static void battle(Player& hero, Enemy& enemy) {
             std::cout << enemy.getName() <<" attacks with " << turn.hit.damage << " damage.\n";
 
             if (turn.hit.healed > 0) std::cout << enemy.getName() << " heals for " << turn.hit.healed << " HP.\n";
-            if (turn.hit.dtEnded) std::cout << "Devil Trigger has ended.\n";
+            if (turn.hit.dtEnded) std::cout << enemy.getName() << "'s Devil Trigger has ended.\n";
         }
     }
 
@@ -206,7 +203,7 @@ static void resetShop() {
 void showMenu() {
     std::cout << "1. New fight\n";
     std::cout << "2. Quit game\n";
-    std::cout << "3. Hero status\n";
+    std::cout << "3. Player status\n";
     std::cout << "4. Inventory\n";
     std::cout << "5. Rest\n";
     std::cout << "6. Shop\n";
@@ -340,7 +337,7 @@ void update(char option, GameState& state, Player& hero) {
 
             battle(hero, *enemy);
 
-            if (hero.endDT() && hero.isAlive()) std::cout << "Devil Trigger fades away.\n";
+            if (hero.endDT() && hero.isAlive()) std::cout << hero.getName() << "'s Devil Trigger fades away.\n";
 
             if (!hero.isAlive()) {
                 state = GameState::GameOver;

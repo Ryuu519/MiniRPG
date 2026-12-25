@@ -8,18 +8,13 @@
 
 5. enemy sau abilitate sau item care sa creasca damageul dupa fiecare turn
 
-6. Devil Trigger stat
-
 7. de schimbat din attack dmg-ul pe crit si de continuat headerul attackResult
 
-8. item in shop care la equip (adica consumat in battle sau poate adaug sa poti consuma iteme din main menu)
-sa creasca crit-ul
+8. sa poti consuma iteme din main menu
 
 9. loadout (pe langa inventar) cu logica de equip si unequip
 
 10. enum class cu item effect pentru fiecare tip de item
-
-11. sa adaug in DataLoader o functie de verificare pt enemy type
 
 12. sa adaug mai multe tipuri de enemy (asap) si sa nu mai pun atatia inamici la Enemy simplu
 
@@ -30,8 +25,6 @@ Dar dacă folosești level * level * 25? Fă tabelul pe hârtie, ca la armură.
 
 Același cod în loadEnemies și loadItems: deschiderea fișierului, lineNumber, \r, comentarii și where sunt copiate.
 Acum că ambele merg, e momentul bun să le extragi dacă vrei, dar nu e urgent.
-
-commit msg:
 
 // functie useTrigger() care la character normal sa fie virtual(doar se activeaza sub un anumit hp), iar la player
 sa ai optiunea sa o activezi cand vrei dar cu conditia ca gauge ul sa fie peste un treshhold
