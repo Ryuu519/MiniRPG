@@ -12,6 +12,11 @@ private:
     void limitHP();
 
     int attackDamage;
+    int triggerGauge;
+    bool statusDT;
+
+    void limitTriggerGauge();
+
     int critChance;
     int defense;
     int fleeChance;
@@ -21,23 +26,33 @@ private:
 
     bool crit() const;
 
+    void useDTGauge();
+
 protected:
     void increaseStats(int hpBonus, int attackBonus, int fleeBonus);
+    void increaseTrigger(int triggerBonus);
     void increaseDefense(int defBonus);
     void increaseCritChance(int critChanceBonus);
 
+    void startDT();
+    void stopDT();
+
 public:
-    Character(std::string name_, int hp_, int attackDamage_, int critChance_,int defense_, int fleeChance_);
+    Character(std::string name_, int hp_, int attackDamage_, int critChance_, int defense_, int fleeChance_);
     virtual ~Character() = default;
 
     virtual void showStatus() const;
+    virtual std::string activateDT();
+
+    bool isDTActive() const;
+    bool endDT();
 
     bool isAlive() const;
     bool isFullHP() const;
     void healHP(int amount);
 
     int takesDamage(int rawDamage);
-    AttackResult attack(Character& target, double multiplier = 1.0) const;
+    AttackResult attack(Character& target, double multiplier = 1.0);
 
     bool isCritChanceMaxed() const;
 
@@ -50,4 +65,5 @@ public:
     int getFleeChance() const { return fleeChance; }
     int getHPMax() const { return hpMax; }
     int getHP() const { return hp; }
+    int getTriggerGauge() const { return triggerGauge; }
 };

@@ -2,16 +2,30 @@
 #include <iostream>
 #include <utility>
 
+constexpr int DT_PLAYER_MIN_GAUGE = 50;
+
 int Player::xpForLevelUp() const { return level * 50; }
 
-Player::Player(std::string name_, int hp_, int attackDamage_,  int critChance_, int defense_, int fleeChance_)
-        : Character(std::move(name_), hp_, attackDamage_,  critChance_, defense_, fleeChance_), xp(0), level(1), orbs(0) {}
+Player::Player(std::string name_, int hp_, int attackDamage_, int critChance_, int defense_, int fleeChance_)
+        : Character(std::move(name_), hp_, attackDamage_, critChance_, defense_, fleeChance_), xp(0), level(1), orbs(0) {}
 
 void Player::showStatus() const {
     Character::showStatus();
     std::cout << "Level: " << level << " | XP: " << xp <<"/"<< getXPForLevelUp() << "\n";
     std::cout << "Red Orbs: " << orbs << "\n";
     std::cout << "Items: " << getItemCount() << "\n";
+}
+
+std::string Player::activateDT() {
+    if (isDTActive()) {
+        stopDT();
+        return "Devil Trigger has been deactivated!";
+    }
+    if (getTriggerGauge() >= DT_PLAYER_MIN_GAUGE) {
+        startDT();
+        return "Devil Trigger has been activated!";
+    }
+    return "Devil Trigger needs at least 50 DT gauge (you have " + std::to_string(getTriggerGauge()) + ").";
 }
 
 void Player::showInventory() const {

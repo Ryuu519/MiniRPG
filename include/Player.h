@@ -14,9 +14,11 @@ private:
     int xpForLevelUp() const;
 
 public:
-    Player(std::string name_, int hp_, int attackDamage_,  int critChance_, int defense_, int fleeChance_);
+    Player(std::string name_, int hp_, int attackDamage_, int critChance_, int defense_, int fleeChance_);
 
     void showStatus() const override;
+
+    std::string activateDT() override;
 
     void showInventory() const;
     void addItem(const Item& item);

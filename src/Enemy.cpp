@@ -2,8 +2,15 @@
 #include <iostream>
 #include <utility>
 
-Enemy::Enemy(std::string name_, int hp_, int attackDamage_,  int critChance_, int defense_, int fleeChance_, int xpReward_, int orbsReward_)
-        : Character(std::move(name_), hp_, attackDamage_,  critChance_, defense_, fleeChance_), xpReward(xpReward_), orbsReward(orbsReward_) {}
+std::string Enemy::tryActivateDT() {
+        const bool dtStatusBefore = isDTActive();
+        std::string message = activateDT();
+        if (dtStatusBefore != isDTActive()) return message;
+        return "";
+}
+
+Enemy::Enemy(std::string name_, int hp_, int attackDamage_, int critChance_, int defense_, int fleeChance_, int xpReward_, int orbsReward_)
+        : Character(std::move(name_), hp_, attackDamage_, critChance_, defense_, fleeChance_), xpReward(xpReward_), orbsReward(orbsReward_) {}
 
 void Enemy::showStatus() const {
         Character::showStatus();
@@ -13,8 +20,7 @@ void Enemy::showStatus() const {
 
 TurnResult Enemy::takeTurn(Character& target) {
         TurnResult result;
-        AttackResult hit = attack(target);
-        result.damage = hit.damage;
-        result.crit = hit.crit;
+        result.message = tryActivateDT();
+        result.hit = attack(target);
         return result;
 }

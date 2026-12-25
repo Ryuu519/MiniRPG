@@ -43,8 +43,9 @@ static void battle(Player& hero, Enemy& enemy) {
         hero.showStatus();
         enemy.showStatus();
         std::cout << "1. Attack\n";
-        std::cout << "2. Items\n";
-        std::cout << "3. Flee\n";
+        std::cout << "2. Devil Trigger (ON/OFF)\n";
+        std::cout << "3. Items\n";
+        std::cout << "4. Flee\n";
         char option = inputOption();
 
         switch (option) {
@@ -54,9 +55,17 @@ static void battle(Player& hero, Enemy& enemy) {
                     std::cout << hero.getName() << " lands a critical strike!\n";
                 }
                 std::cout << hero.getName() << " attacks with " << hit.damage << " damage.\n";
+
+                if (hit.healed > 0) std::cout << hero.getName() << " heals for " << hit.healed << " HP.\n";
+                if (hit.dtEnded) std::cout << "Devil Trigger has ended.\n";
+
                 break;
             }
             case '2': {
+                std::cout << hero.activateDT() << "\n";
+                continue;
+            }
+            case '3': {
                 if (!hero.hasItems()) {
                     std::cout << "No items left!\n";
                     continue;
@@ -78,7 +87,7 @@ static void battle(Player& hero, Enemy& enemy) {
                 std::cout << hero.getName() << " used an item.\n";
                 break;
             }
-            case '3': {
+            case '4': {
                 if (hero.flee()) {
                     std::cout << hero.getName() << " fled successfully!\n";
                     return;
@@ -96,10 +105,13 @@ static void battle(Player& hero, Enemy& enemy) {
             if (!turn.message.empty()) {
                 std::cout << turn.message << "\n";
             }
-            if (turn.crit) {
+            if (turn.hit.crit) {
                 std::cout << enemy.getName() << " lands a critical strike!\n";
             }
-            std::cout << enemy.getName() <<" attacks with " << turn.damage << " damage.\n";
+            std::cout << enemy.getName() <<" attacks with " << turn.hit.damage << " damage.\n";
+
+            if (turn.hit.healed > 0) std::cout << enemy.getName() << " heals for " << turn.hit.healed << " HP.\n";
+            if (turn.hit.dtEnded) std::cout << "Devil Trigger has ended.\n";
         }
     }
 
@@ -327,6 +339,8 @@ void update(char option, GameState& state, Player& hero) {
             }
 
             battle(hero, *enemy);
+
+            if (hero.endDT() && hero.isAlive()) std::cout << "Devil Trigger fades away.\n";
 
             if (!hero.isAlive()) {
                 state = GameState::GameOver;

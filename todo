@@ -32,3 +32,9 @@ Același cod în loadEnemies și loadItems: deschiderea fișierului, lineNumber,
 Acum că ambele merg, e momentul bun să le extragi dacă vrei, dar nu e urgent.
 
 commit msg:
+
+// functie useTrigger() care la character normal sa fie virtual(doar se activeaza sub un anumit hp), iar la player
+sa ai optiunea sa o activezi cand vrei dar cu conditia ca gauge ul sa fie peste un treshhold
+logica: (inactiv) se incarca DT ul daca iti iei dmg sau daca dai dmg
+        (activ) nu se mai incarca in functie de dmg luat sau primit, dar creste dmg-ul si la fiecare attack iti dai heal
+        (asta va fi override la player la use)

@@ -1,8 +1,8 @@
 #pragma once
+#include "AttackResult.h"
 #include <string>
 
 struct TurnResult {
-    int damage = 0;
-    bool crit = false;
+    AttackResult hit;
     std::string message;
 };
